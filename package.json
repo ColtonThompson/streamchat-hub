@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "postinstall": "node scripts/ensure-electron.mjs",
-    "predev": "node scripts/ensure-electron.mjs"
+    "predev": "node scripts/ensure-electron.mjs",
+    "docs": "typedoc"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.1.0",
@@ -35,6 +36,8 @@
     "electron-builder": "^26.18.0",
     "electron-builder-squirrel-windows": "^26.18.0",
     "electron-vite": "^6.0.0",
+    "install": "^0.13.0",
+    "typedoc": "^0.28.20",
     "typescript": "^5.5.0",
     "vite": "^8.3.8",
     "vitest": "^5.1.1"
@@ -44,5 +47,7 @@
     "url": "https://github.com/ColtonThompson/streamchat-hub.git"
   },
   "author": "Nightleaf",
-  "allowScripts": { "electron": true }
+  "allowScripts": {
+    "electron": true
+  }
 }

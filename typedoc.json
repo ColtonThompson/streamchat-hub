@@ -1,0 +1,20 @@
+{
+  "$schema": "https://typedoc.org",
+  "entryPoints": [
+    "src/",
+    "src/main",
+    "src/preload",
+    "src/renderer",
+    "src/shared"
+  ],
+  "entryPointStrategy": "expand",
+  "out": "docs",
+  "exclude": [
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.spec.ts",
+    "**/node_modules/**"
+  ],
+  "excludePrivate": true,
+  "excludeExternals": true
+}
