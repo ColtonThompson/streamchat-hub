@@ -61,6 +61,7 @@ body {
   font: 14px/1.45 'Figtree Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   user-select: none;        /* UI chrome isn't selectable; the feed re-enables it (see .feed) */
+  overflow-x: hidden;
 }
 
 /* The app is a vertical stack: title bar, top bar, feed (takes the remaining space), toast, composer. */
