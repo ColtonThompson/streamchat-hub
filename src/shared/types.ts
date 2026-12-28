@@ -15,6 +15,7 @@
  * CHANGE IT WHEN: you add a platform (extend `Platform`), a new kind of row (extend `EventType`),
  *       or a new button that talks to the main process (extend `HubApi` + `IPC`).
  */
+import type { RoleCommand } from './commands'
 
 // ============================================================================================
 // Platforms and connection status
@@ -304,6 +305,8 @@ export interface LoginOptions {
   redemptions?: boolean
   /** Know which emotes you can use in each channel (the emote picker). */
   emotes?: boolean
+  /** Can manage specific roles like vip, mod, etc! */
+  roles?: boolean
 }
 
 export interface AuthState {
@@ -323,6 +326,8 @@ export interface AuthState {
   canReadRedemptions?: boolean
   /** True when the token includes the permission to list the emotes you can use (emote picker). */
   canReadEmotes?: boolean
+  /** True when the token includes the permission to manage roles such as vip/mod (usually the broadcaster only) */
+  canManageRoles?: boolean
   /** While `pending`: the code the user types in at twitch.tv/activate. */
   userCode?: string
   verificationUri?: string
@@ -421,6 +426,7 @@ export interface HubApi {
   /** Recolour the native title-bar area to match the current theme. */
   setWindowTheme(theme: WindowTheme): Promise<void>
   sendChat(platform: Platform, channel: string, text: string): Promise<ActionResult>
+  runRoleCommand(channel: string, command: RoleCommand, user: string): Promise<ActionResult>
   moderate(command: ModerationCommand): Promise<ActionResult>
   auth: {
     get(): Promise<AuthState>
@@ -468,6 +474,7 @@ export const IPC = {
   zoomKey: 'chat:zoom-key',
   send: 'chat:send',
   moderate: 'chat:moderate',
+  roleCommand: 'chat:role-command',
   authGet: 'auth:get',
   authLogin: 'auth:login',
   authCancel: 'auth:cancel',

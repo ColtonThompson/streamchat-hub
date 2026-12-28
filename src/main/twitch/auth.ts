@@ -50,6 +50,8 @@ const FOLLOW_SCOPES = ['user:read:follows']
 const REDEMPTION_SCOPES = ['channel:read:redemptions']
 /** Lets the emote picker list exactly the emotes YOU can use in a channel. */
 const EMOTE_SCOPES = ['user:read:emotes']
+/** /mod, /unmod, /vip, /unvip in your own channel. */
+const ROLE_SCOPES = ['channel:manage:moderators', 'channel:manage:vips']
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
@@ -135,6 +137,10 @@ export class TwitchAuth {
     return MODERATION_SCOPES.every((s) => this.tokens?.scopes.includes(s))
   }
 
+  get canManageRoles(): boolean {
+    return ROLE_SCOPES.every((s) => this.tokens?.scopes.includes(s))
+  }
+
   /** True if the token has every permission needed to read polls and predictions. */
   get canReadPolls(): boolean {
     return POLL_SCOPES.every((s) => this.tokens?.scopes.includes(s))
@@ -188,6 +194,7 @@ export class TwitchAuth {
         canReadFollows: this.canReadFollows,
         canReadRedemptions: this.canReadRedemptions,
         canReadEmotes: this.canReadEmotes,
+        canManageRoles: this.canManageRoles,
         error
       })
     } else {
@@ -251,6 +258,7 @@ export class TwitchAuth {
     if (options.follows || this.canReadFollows) wanted.push(...FOLLOW_SCOPES)
     if (options.redemptions || this.canReadRedemptions) wanted.push(...REDEMPTION_SCOPES)
     if (options.emotes || this.canReadEmotes) wanted.push(...EMOTE_SCOPES)
+    if (options.roles || this.canManageRoles) wanted.push(...ROLE_SCOPES)
     const scopes = wanted.join(' ')
 
     try {

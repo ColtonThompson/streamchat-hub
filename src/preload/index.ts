@@ -49,6 +49,7 @@ const api: HubApi = {
   testNotification: () => ipcRenderer.invoke(IPC.alertsTest),
   setWindowTheme: (theme) => ipcRenderer.invoke(IPC.windowTheme, theme),
   sendChat: (platform, channel, text) => ipcRenderer.invoke(IPC.send, platform, channel, text),
+  runRoleCommand: (channel, command, user) => ipcRenderer.invoke(IPC.roleCommand, channel, command, user),
   moderate: (command) => ipcRenderer.invoke(IPC.moderate, command),
   emotes: {
     list: (platform, channel) => ipcRenderer.invoke(IPC.emotesList, platform, channel)

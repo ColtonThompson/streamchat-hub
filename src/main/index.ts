@@ -182,6 +182,17 @@ function createWindow(): void {
   handle(IPC.send, (_e, platform: Platform, channel: string, text: string) =>
     knownPlatform(platform) && typeof channel === 'string' && typeof text === 'string' ? bus?.send(platform, channel, text) : { ok: false, error: 'Invalid request.' }
   )
+  handle(IPC.roleCommand, (_e, channel: unknown, command: unknown, user: unknown) => {
+    if (
+        typeof channel !== 'string' ||
+        typeof user !== 'string' ||
+        !/^[a-z0-9_]{1,25}$/.test(user) ||
+        (command !== 'mod' && command !== 'unmod' && command !== 'vip' && command !== 'unvip')
+    ) {
+      return { ok: false, error: 'Invalid command.' }
+    }
+    return bus?.runRoleCommand(channel, command, user)
+  })
   handle(IPC.moderate, (_e, command: ModerationCommand) => bus?.moderate(command))
   handle(IPC.emotesList, (_e, platform: Platform, channel: string) =>
     knownPlatform(platform) && typeof channel === 'string' && /^[A-Za-z0-9_]{1,25}$/.test(channel) ? (bus?.listEmotes(platform, channel) ?? []) : []
@@ -197,7 +208,8 @@ function createWindow(): void {
       polls: options?.polls === true,
       follows: options?.follows === true,
       redemptions: options?.redemptions === true,
-      emotes: options?.emotes === true
+      emotes: options?.emotes === true,
+      roles: options?.roles === true
     })
   })
   handle(IPC.authCancel, () => twitchAuth.cancelLogin())
@@ -255,6 +267,7 @@ function createWindow(): void {
       IPC.toggle,
       IPC.channels,
       IPC.send,
+      IPC.roleCommand,
       IPC.moderate,
       IPC.emotesList,
       IPC.authGet,

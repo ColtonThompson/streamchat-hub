@@ -14,6 +14,7 @@
  */
 import type { ActionResult } from '../../shared/types'
 import type { HelixEmote } from '../emotes/picker'
+import type { RoleCommand } from '../../shared/commands'
 import { parseHelixEmotes } from '../emotes/picker'
 import type { TwitchAuth } from './auth'
 
@@ -317,5 +318,35 @@ export class Helix {
   async unban(broadcasterId: string, moderatorId: string, userId: string): Promise<ActionResult> {
     const q = new URLSearchParams({ broadcaster_id: broadcasterId, moderator_id: moderatorId, user_id: userId })
     return this.toResult(await this.request(`/moderation/bans?${q}`, { method: 'DELETE' }))
+  }
+
+  /**
+   * /mod, /unmod, /vip, /unvip. Only the broadcaster can do these.
+   * Needs scope `channel:manage:moderators` or `channel:manage:vips`.
+   */
+  async runRoleCommand(channel: string, command: RoleCommand, login: string): Promise<ActionResult> {
+    const { userId, loginName } = this.auth
+    if (!userId) return { ok: false, error: 'Sign in to Twitch first.' }
+    if (loginName !== channel.toLowerCase()) {
+      return { ok: false, error: `/${command} only works in your own channel.` }
+    }
+    if (!this.auth.canManageRoles) {
+      return { ok: false, error: 'Enable mod/VIP commands in Settings → Accounts first.' }
+    }
+
+    const userRes = await this.request(`/users?login=${encodeURIComponent(login)}`)
+    if (!userRes) return { ok: false, error: 'Sign in to Twitch first.' }
+    if (!userRes.ok) return { ok: false, error: await this.describeFailure(userRes) }
+    const target = ((await userRes.json()) as { data?: { id: string }[] }).data?.[0]
+    if (!target) return { ok: false, error: `No Twitch user named ${login}.` }
+
+    const path = command.endsWith('vip') ? '/channels/vips' : '/moderation/moderators'
+    const q = new URLSearchParams({ broadcaster_id: userId, user_id: target.id })
+    const res = await this.request(`${path}?${q}`, { method: command.startsWith('un') ? 'DELETE' : 'POST' })
+
+    if (res?.status === 401 || res?.status === 403) {
+      return { ok: false, error: 'Twitch refused this. Sign in again to grant the mod/VIP permissions.' }
+    }
+    return this.toResult(res)
   }
 }

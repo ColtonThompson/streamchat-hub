@@ -108,7 +108,7 @@ function Dialog({ startPlatform, onClose }: { startPlatform: string; onClose: ()
           <h2 id="ac-title" className="mp-title">
             Add channel
           </h2>
-          <span className="mp-where">It joins your current feed right away.</span>
+          <span className="mp-where">Adds a channel to your current feed.</span>
         </header>
 
         <div className="ac-body">
@@ -160,20 +160,22 @@ function Dialog({ startPlatform, onClose }: { startPlatform: string; onClose: ()
           </p>
 
           {platform === 'twitch' && suggestions.length > 0 && (
-            <>
-              <p className="channels-label">Live now, from channels you follow</p>
-              <ul className="ac-live" aria-label="Followed channels that are live">
-                {suggestions.map((l) => (
-                  <li key={l.login}>
-                    <button type="button" className="ac-live-item" onClick={() => add(l.login)}>
-                      <span className="ac-live-name">{l.name}</span>
-                      <span className="ac-live-game">{l.game || 'No category'}</span>
-                      <span className="ac-live-viewers">{viewers(l.viewers)}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
+              <>
+                <hr className="ac-divider"/>
+                <p className="channels-label">Live now, from channels you follow</p>
+
+                <ul className="ac-live" aria-label="Followed channels that are live">
+                  {suggestions.map((l) => (
+                      <li key={l.login}>
+                        <button type="button" className="ac-live-item" onClick={() => add(l.login)}>
+                          <span className="ac-live-name">{l.name}</span>
+                          <span className="ac-live-game">{l.game || 'No category'}</span>
+                          <span className="ac-live-viewers">{viewers(l.viewers)}</span>
+                        </button>
+                      </li>
+                  ))}
+                </ul>
+              </>
           )}
           {platform === 'twitch' && !canSuggest && (
             <p className="ac-note">To also pick from the channels you follow, allow go-live alerts in Settings → Accounts.</p>

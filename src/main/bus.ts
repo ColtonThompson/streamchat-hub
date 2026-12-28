@@ -41,6 +41,7 @@ import {
   type Platform,
   type PlatformStatus
 } from '../shared/types'
+import type { RoleCommand } from '../shared/commands'
 import { TIMEOUT_MAX, TIMEOUT_MIN } from '../shared/duration'
 import { createAdapter } from './adapters'
 import type { ChatAdapter } from './adapters/base'
@@ -402,6 +403,16 @@ export class MessageBus {
         default:
           return { ok: false, error: 'Unknown moderation action.' }
       }
+    } catch (err) {
+      // Typically a network failure or timeout.
+      return { ok: false, error: err instanceof Error ? err.message : String(err) }
+    }
+  }
+
+  /** /mod, /unmod, /vip, /unvip. Helix checks the channel and permissions. */
+  async runRoleCommand(channel: string, command: RoleCommand, user: string): Promise<ActionResult> {
+    try {
+      return await this.helix.runRoleCommand(channel, command, user)
     } catch (err) {
       // Typically a network failure or timeout.
       return { ok: false, error: err instanceof Error ? err.message : String(err) }

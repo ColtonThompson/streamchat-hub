@@ -23,12 +23,14 @@ import { insertEmote } from '../lib/emotepicker'
 import { completeMention, mentionSuggestions, recentChatters, type CompletionSession } from '../lib/mentions'
 import { useChatStore } from '../store/chatStore'
 import { EmotePicker } from './EmotePicker'
+import { parseInput } from '../../../shared/commands'
 
 export function Composer() {
   const auth = useChatStore((s) => s.auth)
   const twitchOn = useChatStore((s) => s.enabled.twitch)
   const twitchState = useChatStore((s) => s.status.twitch.state)
   const rawChannels = useChatStore((s) => s.channels.twitch)
+  const showToast = useChatStore((s) => s.showToast)
 
   const channels = useMemo(() => parseChannels(rawChannels), [rawChannels])
   const [target, setTarget] = useState('') // the channel picked in the dropdown
@@ -135,9 +137,14 @@ export function Composer() {
     setBusy(true)
     setError(undefined)
     try {
-      const result = await window.api.sendChat('twitch', channel, message)
-      if (result.ok) setText('') // keep the text if it failed so the user can fix and retry
-      else setError(result.error)
+      const input = parseInput(message)
+      if (input.kind === 'error') return setError(input.error)
+      const result = input.kind === 'command'
+          ? await window.api.runRoleCommand(channel, input.command, input.user)
+          : await window.api.sendChat('twitch', channel, message)
+      if (!result.ok) return setError(result.error)
+      setText('')
+      if (input.kind === 'command') showToast(`/${input.command} ${input.user} done`)
     } finally {
       setBusy(false)
     }

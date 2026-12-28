@@ -61,6 +61,7 @@ body {
   font: 14px/1.45 'Figtree Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   user-select: none;        /* UI chrome isn't selectable; the feed re-enables it (see .feed) */
+  overflow-x: hidden;
 }
 
 /* The app is a vertical stack: title bar, top bar, feed (takes the remaining space), toast, composer. */
@@ -133,7 +134,7 @@ body {
 .account-note code { color: var(--text); }
 
 .channels { display: flex; flex-direction: column; gap: 5px; }
-.channels-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.channels-label { font-size: 12px; font-weight: 700; color: var(--muted); }
 .channels-input {
   font: inherit; color: var(--text); background: var(--panel);
   border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px;
@@ -144,6 +145,10 @@ body {
 .channels-error { font-size: 12px; color: var(--danger-text); }
 
 /* ---- "Add channel" window (components/AddChannelModal.tsx; reuses the .mp window look) ---- */
+
+.mp.ac { width: min(560px, calc(100vw - 64px)); height: auto; max-height: calc((100vh - 96px) * 0.75); display: flex; flex-direction: column; }
+.mp.ac .ac-body { flex: 0 1 auto; min-height: 0; } /* don't grow, but shrink at the cap */
+.mp.ac .ac-live { flex: 0 1 auto; min-height: 80px; } /* keeps a few rows visible in short windows */
 .ac { width: min(460px, 100%); }
 .ac-body { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; overflow-y: auto; }
 .ac-platforms { display: flex; gap: 6px; margin-bottom: 4px; }
@@ -156,12 +161,15 @@ body {
 .ac-platform:focus-visible, .add-channel:focus-visible, .ac-live-item:focus-visible { outline: 2px solid var(--accent-default); outline-offset: 1px; }
 .ac-note { margin: 0; font-size: 12px; color: var(--muted); min-height: 1.4em; }
 .ac-note[data-error] { color: var(--danger-text); }
-.ac-live { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.ac-divider { border: none; border-top: 1px solid var(--line); width: 100%; }
+.ac-live { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+
 .ac-live-item {
   width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'name viewers' 'game viewers';
   column-gap: 10px; align-items: center; text-align: left; font: inherit; font-size: 13px; color: var(--text);
-  background: none; border: 0; border-radius: 6px; padding: 5px 8px; cursor: pointer;
+  background: none; border: 0; border-radius: 6px; padding: 3px 6px; cursor: pointer;
 }
+.ac-live-item:nth-child(odd) { background-color: var(--row-a); }
 .ac-live-item:hover { background: color-mix(in srgb, var(--accent-default) 18%, transparent); }
 .ac-live-name { grid-area: name; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ac-live-game { grid-area: game; font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -339,8 +347,8 @@ body {
 .channels-dot[data-state='error'] { background: #ff5a5f; }
 .channels-live { flex: none; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
 .channels-live[data-live='true'] { color: #ff5a5f; }
-.streaminfo-stale { flex: none; font-size: 11px; font-weight: 600; color: var(--danger-text); }
-.channels-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.streaminfo-stale { flex: none; font-size: 16px; font-weight: 600; color: var(--danger-text); }
+.channels-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .channels-act {
   flex: none; display: grid; place-items: center; width: 26px; height: 26px; font: inherit; font-size: 15px; line-height: 1;
   color: var(--muted); background: none; border: 0; border-radius: 6px; cursor: pointer;
