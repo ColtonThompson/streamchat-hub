@@ -14,7 +14,7 @@
  */
 import type { AuthState, LoginOptions, Platform } from '../../../shared/types'
 
-export type PermissionId = 'moderation' | 'polls' | 'redemptions' | 'follows' | 'emotes'
+export type PermissionId = 'moderation' | 'polls' | 'redemptions' | 'follows' | 'emotes' | 'roles'
 
 export interface PermissionInfo {
   id: PermissionId
@@ -30,6 +30,12 @@ export const PERMISSIONS: PermissionInfo[] = [
     label: 'Moderation tools',
     enables: 'Delete messages, time out and ban from the chat, and see the message pinned in channels you moderate.',
     granted: (a) => !!a.canModerate
+  },
+  {
+    id: 'roles',
+    label: 'Mod and VIP commands',
+    enables: 'Use /mod, /unmod, /vip and /unvip in your own channel.',
+    granted: (a) => !!a.canManageRoles
   },
   {
     id: 'polls',
