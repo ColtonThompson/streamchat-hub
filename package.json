@@ -38,7 +38,7 @@
     "electron-vite": "^6.0.0",
     "install": "^0.13.0",
     "typedoc": "^0.28.20",
-    "typescript": "^5.5.0",
+    "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.1"
   },
