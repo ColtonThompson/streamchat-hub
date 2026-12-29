@@ -97,7 +97,7 @@ export class UpdateService {
   /** Quit and install. Only when an update has finished downloading. */
   install(): void {
     if (this.state.status !== 'ready' || this.disposed) return
-    // (isSilent, forceRunAfter): show no installer UI, and start the app again afterwards.
+    // (isSilent, forceRunAfter): show no installer UI, and start the app again afterward.
     this.o.updater.quitAndInstall(true, true)
   }
 

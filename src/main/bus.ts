@@ -238,7 +238,7 @@ export class MessageBus {
   // ------------------------------------------------------------------------ pinned messages
 
   /**
-   * Start or stop watching Twitch pins. Runs while Twitch is on and you are signed in with the moderation
+   * Start or stop watching Twitch pins. Runs while Twitch is on, and you are signed in with the moderation
    * permission (the pin API needs you to be a moderator or the broadcaster of the channel; channels where
    * you are not are skipped quietly).
    */

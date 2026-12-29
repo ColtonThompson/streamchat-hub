@@ -37,11 +37,11 @@ broadcaster or a moderator.
 
 An Electron app is really **three programs** that talk by messages:
 
-| Part | Folder | What it is | Can it use the network/files? |
-|---|---|---|---|
-| **Main process** | `src/main` | Node.js. Connects to platforms, calls APIs, holds tokens. | Yes |
-| **Preload** | `src/preload` | A tiny script that exposes a safe `window.api` to the UI. | Limited |
-| **Renderer (UI)** | `src/renderer` | The React interface. Behaves like a web page. | No (by design) |
+| Part              | Folder         | What it is                                                | Can it use the network/files? |
+|-------------------|----------------|-----------------------------------------------------------|-------------------------------|
+| **Main process**  | `src/main`     | Node.js. Connects to platforms, calls APIs, holds tokens. | Yes                           |
+| **Preload**       | `src/preload`  | A tiny script that exposes a safe `window.api` to the UI. | Limited                       |
+| **Renderer (UI)** | `src/renderer` | The React interface. Behaves like a web page.             | No (by design)                |
 
 `src/shared` holds code and types used by all three. **Start by reading `src/shared/types.ts`**: it
 defines every important data shape.
@@ -116,7 +116,7 @@ Twitch ──WebSocket──> adapters/twitch/index.ts
                       store.addItems ──> messages[] ──> ChatFeed ──> MessageRow
 ```
 
-**You pressing a button (screen -> platform):**
+**You're pressing a button (screen -> platform):**
 
 ```
 UserPanel "T" ─> window.api.moderate(cmd) ─IPC─> main/index.ts ─> bus.moderate (validates)
@@ -375,7 +375,7 @@ pages, so if it can't be found the row shows the video id instead.
 
 Settings -> Appearance -> **Chat text size** scales the chat messages from 50% to 250% (default 100%). It is remembered.
 Shortcuts: **Ctrl +**, **Ctrl -**, **Ctrl 0** (Cmd on a Mac), or hold **Ctrl** and scroll over the chat (a trackpad pinch works too).
-Only the message rows scale, not the buttons around them. The rules live in `src/shared/zoom.ts`; the shortcuts are caught in the
+Only the message rows scale, not the surrounding buttons. The rules live in `src/shared/zoom.ts`; the shortcuts are caught in the
 main process (`before-input-event`) because Electron's default menu would otherwise zoom the whole window.
 
 ## Testing
@@ -388,11 +388,11 @@ npm run typecheck     type-checks the app AND the tests
 
 Tests use [Vitest](https://vitest.dev) and live in `tests/`, mirroring `src/`:
 
-| Folder | What is covered |
-|---|---|
-| `tests/shared` | what the Add channel window accepts (Twitch names, YouTube links/handles) |
-| `tests/main` | Twitch chat connection (fake WebSocket), IRC + message parsing, sign-in and token refresh (fake Twitch), Twitch API client, polls/predictions + EventSub, go-live watcher, emotes, YouTube (fake YouTube), auto-update service |
-| `tests/renderer` | chat store, @mentions + Tab completion, joined/left dividers, moderation, blacklist, chatters list (roles, grouping), row shading, timestamps, colours/contrast, themes, settings validation |
+| Folder           | What is covered                                                                                                                                                                                                                |
+|------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `tests/shared`   | what the Add channel window accepts (Twitch names, YouTube links/handles)                                                                                                                                                      |
+| `tests/main`     | Twitch chat connection (fake WebSocket), IRC + message parsing, sign-in and token refresh (fake Twitch), Twitch API client, polls/predictions + EventSub, go-live watcher, emotes, YouTube (fake YouTube), auto-update service |
+| `tests/renderer` | chat store, @mentions + Tab completion, joined/left dividers, moderation, blacklist, chatters list (roles, grouping), row shading, timestamps, colours/contrast, themes, settings validation                                   |
 
 Nothing touches the network or real files. `vitest.config.ts` swaps two packages for fakes from
 `tests/stubs/`: `electron` (desktop shell) and `ws` (WebSockets). Tests that need time to pass use

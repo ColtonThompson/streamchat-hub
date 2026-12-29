@@ -94,7 +94,7 @@ export function Composer() {
     // Read the chat history now (not via a subscription): it changes constantly and we only need it on Tab.
     const chatters = recentChatters(useChatStore.getState().messages, 'twitch', channel)
     const result = completeMention(input.value, input.selectionStart ?? input.value.length, chatters, completion.current, e.shiftKey, 500, selected)
-    if (!result) return // the cursor isn't in an "@word": let Tab move focus as usual
+    if (!result) return // the cursor isn't in a "@word": let Tab move focus as usual
     e.preventDefault()
     completion.current = result.session
     if (result.text !== input.value) {
@@ -118,7 +118,7 @@ export function Composer() {
     input.focus()
   }
 
-  /** Put an emote's name into the message at the cursor (the input remembers its cursor while the picker has focus). */
+  /** Put an emotes name into the message at the cursor (the input remembers its cursor while the picker has focus). */
   function pickEmote(name: string) {
     const input = inputRef.current
     const start = input?.selectionStart ?? text.length
@@ -207,7 +207,7 @@ export function Composer() {
         />
         <button
           className="composer-emote"
-          data-emote-toggle
+          data-emote-toggle=""
           disabled={!ready}
           aria-haspopup="dialog"
           aria-expanded={pickerOpen}

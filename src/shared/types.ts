@@ -263,7 +263,7 @@ export interface PinnedMessage {
   /** Who pinned it, when the platform says (a moderator, or the broadcaster). */
   pinnedBy?: string
   parts: MessagePart[]
-  /** When the pin expires (ms since 1970). Absent: it stays until the stream ends or it is unpinned. */
+  /** When the pin expires (ms since 1970). Absent: it stays until the stream ends, or it is unpinned. */
   endsAt?: number
 }
 
@@ -305,7 +305,7 @@ export interface LoginOptions {
   redemptions?: boolean
   /** Know which emotes you can use in each channel (the emote picker). */
   emotes?: boolean
-  /** Can manage specific roles like vip, mod, etc! */
+  /** Can manage specific roles like vip, mod, etc. */
   roles?: boolean
 }
 

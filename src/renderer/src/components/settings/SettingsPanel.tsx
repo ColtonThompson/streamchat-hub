@@ -41,7 +41,7 @@ export function SettingsPanel() {
   const close = useSettingsStore((s) => s.closePanel)
   const closeButton = useRef<HTMLButtonElement>(null)
 
-  // While open: focus the panel, close on Escape, and give focus back afterwards.
+  // While open: focus the panel, close on Escape, and give focus back afterward.
   useEffect(() => {
     if (!open) return
     const previouslyFocused = document.activeElement as HTMLElement | null

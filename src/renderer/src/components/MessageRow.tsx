@@ -27,7 +27,7 @@
  * @MENTIONS: "@name" in message text is drawn as a chip (MentionChip.tsx); a mention of the signed-in
  *   user gets a stronger look. The `me` prop carries the user's login.
  *
- * Sub-components in this file: EmoteImg, BadgeIcon, Part.
+ * Subcomponents in this file: EmoteImg, BadgeIcon, Part.
  */
 import { memo, useState, type KeyboardEvent } from 'react'
 import { channelTag } from '../../../shared/channels'
@@ -76,7 +76,7 @@ function BadgeIcon({ badge }: { badge: Badge }) {
   return badge.label ? <span className="badge">{badge.label}</span> : null
 }
 
-/** Names shown in an emote's hover tooltip. */
+/** Names shown in an emotes hover tooltip. */
 const SOURCE_LABEL = { native: 'Twitch', '7tv': '7TV', bttv: 'BTTV', ffz: 'FFZ', youtube: 'YouTube' } as const
 
 /** Renders one piece of a message: plain text, an emote (with any stacked overlays), or a link. */

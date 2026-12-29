@@ -173,14 +173,14 @@ function createWindow(): void {
 
   // Turn a platform on/off. Channel names are cleaned again here because IPC input is untrusted.
   handle(IPC.toggle, (_e, platform: Platform, enabled: boolean, channels: string[]) =>
-    knownPlatform(platform) ? bus?.setEnabled(platform, enabled === true, parseSources(platform, (Array.isArray(channels) ? channels : []).join(' '))) : undefined
+    knownPlatform(platform) ? bus?.setEnabled(platform, enabled, parseSources(platform, (Array.isArray(channels) ? channels : []).join(' '))) : undefined
   )
   // Change which channels are being read while connected.
   handle(IPC.channels, (_e, platform: Platform, channels: string[]) =>
     knownPlatform(platform) ? bus?.setChannels(platform, parseSources(platform, (Array.isArray(channels) ? channels : []).join(' '))) : undefined
   )
   handle(IPC.send, (_e, platform: Platform, channel: string, text: string) =>
-    knownPlatform(platform) && typeof channel === 'string' && typeof text === 'string' ? bus?.send(platform, channel, text) : { ok: false, error: 'Invalid request.' }
+    knownPlatform(platform) ? bus?.send(platform, channel, text) : { ok: false, error: 'Invalid request.' }
   )
   handle(IPC.roleCommand, (_e, channel: unknown, command: unknown, user: unknown) => {
     if (
@@ -195,7 +195,7 @@ function createWindow(): void {
   })
   handle(IPC.moderate, (_e, command: ModerationCommand) => bus?.moderate(command))
   handle(IPC.emotesList, (_e, platform: Platform, channel: string) =>
-    knownPlatform(platform) && typeof channel === 'string' && /^[A-Za-z0-9_]{1,25}$/.test(channel) ? (bus?.listEmotes(platform, channel) ?? []) : []
+    knownPlatform(platform) && /^[A-Za-z0-9_]{1,25}$/.test(channel) ? (bus?.listEmotes(platform, channel) ?? []) : []
   )
 
   handle(IPC.authGet, () => twitchAuth.getState())
@@ -224,7 +224,7 @@ function createWindow(): void {
     const list = Array.isArray(targets) ? targets : []
     streamInfo.watch(
       list
-        .filter((t) => !!t && (t.platform === 'twitch' || t.platform === 'youtube') && typeof t.source === 'string' && /^[@A-Za-z0-9_.-]{1,40}$/.test(t.source))
+        .filter((t) => !!t && (t.platform === 'twitch' || t.platform === 'youtube') && /^[@A-Za-z0-9_.-]{1,40}$/.test(t.source))
         .slice(0, 30)
         .map((t) => ({ platform: t.platform, source: t.source }))
     )
@@ -233,11 +233,11 @@ function createWindow(): void {
   handle(IPC.liveGet, () => liveList)
   handle(IPC.alertsTest, () => showNotification('StreamChat Hub', 'Go-live alerts will look like this.'))
   handle(IPC.liveAlerts, (_e, value: boolean) => {
-    liveAlertsWanted = value === true
+    liveAlertsWanted = value
     syncLiveWatch()
   })
 
-  handle(IPC.onTop, (_e, value: boolean) => win.setAlwaysOnTop(value === true, 'floating'))
+  handle(IPC.onTop, (_e, value: boolean) => win.setAlwaysOnTop(value, 'floating'))
 
   // Keep the native window frame in step with the chosen theme (otherwise the minimise/close strip
   // would stay dark on a light theme). The values come from the UI, so only plain #rrggbb is accepted.

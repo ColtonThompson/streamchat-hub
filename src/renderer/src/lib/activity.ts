@@ -21,8 +21,7 @@ const STALE_AFTER_MS = 2 * 60_000
 export function activityVisible(a: ChannelActivity, now: number): boolean {
   if (a.endedAt) return now - a.endedAt < RESULT_VISIBLE_MS
   // A poll that should have ended minutes ago but never said so: we probably lost the end event.
-  if (a.kind === 'poll' && a.endsAt && now - a.endsAt > STALE_AFTER_MS) return false
-  return true
+  return !(a.kind === 'poll' && a.endsAt && now - a.endsAt > STALE_AFTER_MS);
 }
 
 /** Does this card need a ticking clock (a live countdown, or a result that will expire)? */

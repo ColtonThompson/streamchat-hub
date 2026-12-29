@@ -5,7 +5,7 @@
  *
  * HOW IT WORKS: the browser's built-in `Intl.DateTimeFormat` does the formatting in the user's local
  * time zone and system language. Creating one is comparatively slow, so each distinct style gets one
- * formatter that is built on first use and reused for every row afterwards.
+ * formatter that is built on first use and reused for every row afterward.
  *
  * `TimeStyle` is the user's two timestamp settings (mode + "show seconds") folded into one value, so
  * a row only needs a single prop. `'off'` means "show no time". See `timeStyleOf`.

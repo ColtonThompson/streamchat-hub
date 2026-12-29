@@ -261,7 +261,15 @@ export function ChatTab() {
             <button
               className="tool term-clear"
               data-on={confirmClear}
-              onClick={() => (confirmClear ? (clearTerms(), setConfirmClear(false)) : setConfirmClear(true))}
+              onClick={() => {
+                if (confirmClear) {
+                  clearTerms();
+                  setConfirmClear(false);
+                } else {
+                  setConfirmClear(true);
+                }
+              }
+            }
             >
               {confirmClear ? 'Click again to clear all' : 'Clear all'}
             </button>

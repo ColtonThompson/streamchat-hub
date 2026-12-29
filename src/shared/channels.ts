@@ -71,7 +71,7 @@ function cleanYouTubeToken(token: string): string | undefined {
   m ??= /^youtube\.com\/(?:live|embed|v)\/([A-Za-z0-9_-]{11})/i.exec(t)
   if (m) return m[1]
   m = /^youtube\.com\/(@[A-Za-z0-9._-]{3,30})/i.exec(t)
-  if (m) return m[1].toLowerCase() // handles are not case sensitive
+  if (m) return m[1].toLowerCase() // handles are not case-sensitive
   m = /^youtube\.com\/channel\/(UC[A-Za-z0-9_-]{22})/i.exec(t)
   if (m) return m[1]
 

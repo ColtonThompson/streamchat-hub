@@ -6,7 +6,7 @@
  * HOW IT WORKS (the "Device Code" flow, designed for apps that can't host a web page):
  *   1. We ask Twitch for a short code ("ABCD-EFGH") and a URL.
  *   2. We open that URL in the user's browser; they type the code and click Authorize.
- *   3. Meanwhile we poll Twitch every few seconds until it says "approved" and hands us tokens.
+ *   3. Meanwhile, we poll Twitch every few seconds until it says "approved" and hands us tokens.
  *   No client secret is stored in the app, and no local web server is needed.
  *
  * TOKENS: an *access token* (valid ~4 hours) proves who the user is on each API call; a *refresh
@@ -242,7 +242,7 @@ export class TwitchAuth {
    * Start the sign-in flow. Resolves only when the flow ends (approved, expired, cancelled or failed).
    * The UI does NOT wait on this; progress is reported through `publish()` ("pending" + code).
    *
-   * @param options extra permission groups to request. Groups the token ALREADY has are always
+   * @param options extra permission groups to request. Groups the token ALREADY has always are
    *   requested again: a new token only carries the scopes asked for, so leaving one out would silently
    *   take it away (enabling polls must not switch moderation tools off).
    */
