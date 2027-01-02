@@ -368,6 +368,15 @@ export type UpdateState =
   | { status: 'ready'; version: string; next: string }
   | { status: 'error'; version: string; message: string }
 
+/** One published release, for Settings -> About. `notes` is plain text; `date` is ISO 8601 ("" if unknown). */
+export interface ReleaseNote {
+  version: string
+  date: string
+  notes: string
+}
+
+export type ReleaseNotesResult = { ok: true; releases: ReleaseNote[] } | { ok: false }
+
 /** A channel you follow that is live right now (for the Add channel window's list). */
 export interface LiveChannel {
   login: string
@@ -442,6 +451,7 @@ export interface HubApi {
     get(): Promise<LiveChannel[]>
     onChange(cb: (live: LiveChannel[]) => void): () => void
   }
+  releaseNotes(): Promise<ReleaseNotesResult>
   updates: {
     get(): Promise<UpdateState>
     /** Look for a new version now (it also checks by itself every few hours). */
@@ -483,5 +493,6 @@ export const IPC = {
   updatesGet: 'updates:get',
   updatesCheck: 'updates:check',
   updatesInstall: 'updates:install',
-  updatesState: 'updates:state'
+  updatesState: 'updates:state',
+  releaseNotes: 'releases:notes',
 } as const

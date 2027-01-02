@@ -6,6 +6,7 @@
  */
 import type { UpdateState } from '../../../../shared/types'
 import { useUpdateStore } from '../../store/updateStore'
+import { ReleaseNotes } from './ReleaseNotes'
 
 /** One line describing where the updater is. Exported so it can be tested without rendering. */
 export function updateText(s: UpdateState | undefined): string {
@@ -36,22 +37,28 @@ export function AboutTab() {
   const canCheck = !!state && state.status !== 'disabled' && state.status !== 'ready' && !busy
 
   return (
-    <section className="setting">
-      <h3 className="setting-title">StreamChat Hub</h3>
-      <p className="setting-help">Version {state?.version ?? '...'}</p>
+      <>
+        <section className="setting">
+          <h3 className="setting-title">StreamChat Hub</h3>
+          <p className="setting-help">Version {state?.version ?? '...'}</p>
 
-      <div className="account">
-        <span role="status">{updateText(state)}</span>
-        {state?.status === 'ready' ? (
-          <button className="tool" onClick={() => void window.api.updates.install()}>
-            Restart to update
-          </button>
-        ) : (
-          <button className="tool" disabled={!canCheck} onClick={() => void window.api.updates.check()}>
-            Check for updates
-          </button>
-        )}
-      </div>
-    </section>
+          <div className="account">
+            <span role="status">{updateText(state)}</span>
+            {state?.status === 'ready' ? (
+                <button className="tool" onClick={() => void window.api.updates.install()}>
+                  Restart to update
+                </button>
+            ) : (
+                <button className="tool" disabled={!canCheck} onClick={() => void window.api.updates.check()}>
+                  Check for updates
+                </button>
+            )}
+          </div>
+          <div className="author">
+            Created by <a href="https://twitch.tv/Nightleaf" target="_blank" rel="noreferrer">Nightleaf</a>
+          </div>
+        </section>
+        <ReleaseNotes current={state?.version} />
+      </>
   )
 }

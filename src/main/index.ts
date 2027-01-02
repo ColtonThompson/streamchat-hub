@@ -34,6 +34,7 @@ import { makeInfoFetcher, StreamInfoWatcher } from './streaminfo'
 import { TwitchAuth } from './twitch/auth'
 import { Helix } from './twitch/helix'
 import { UpdateService } from './updater'
+import { createReleaseNotes } from './releaseNotes'
 import { autoUpdater } from 'electron-updater'
 
 /** Show a desktop notification. Returns false when the OS can't show any. Clicking opens `url` in the browser. */
@@ -215,6 +216,7 @@ function createWindow(): void {
   handle(IPC.authCancel, () => twitchAuth.cancelLogin())
   handle(IPC.authLogout, () => twitchAuth.logout())
 
+  handle(IPC.releaseNotes, createReleaseNotes())
   handle(IPC.updatesGet, () => updates.getState())
   handle(IPC.updatesCheck, () => updates.check())
   handle(IPC.updatesInstall, () => updates.install())
@@ -274,6 +276,7 @@ function createWindow(): void {
       IPC.authLogin,
       IPC.authCancel,
       IPC.authLogout,
+      IPC.releaseNotes,
       IPC.updatesGet,
       IPC.updatesCheck,
       IPC.updatesInstall,

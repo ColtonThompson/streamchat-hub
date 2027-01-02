@@ -89,6 +89,8 @@ const api: HubApi = {
     }
   },
 
+  releaseNotes: () => ipcRenderer.invoke(IPC.releaseNotes),
+
   // ---- app updates -------------------------------------------------------------------------
   updates: {
     get: () => ipcRenderer.invoke(IPC.updatesGet),

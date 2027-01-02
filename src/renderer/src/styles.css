@@ -521,6 +521,62 @@ body {
 .setting-title { margin: 0; font-size: 14px; font-weight: 700; }
 .setting-help { margin: 0; font-size: 12.5px; color: var(--muted); }
 
+/* Release notes (components/settings/ReleaseNotes.tsx). */
+/* Release notes (components/settings/ReleaseNotes.tsx). */
+.release {
+  border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--muted) 16%, transparent);
+  overflow: hidden;
+}
+
+/* Header row: arrow, version, badges, then the date on the right */
+.release summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.release summary::-webkit-details-marker { display: none; }
+.release summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-right: 2px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+}
+.release[open] summary::before { transform: rotate(45deg); }
+.release summary:focus-visible { outline: 2px solid var(--accent-default); outline-offset: -2px; }
+
+.release-badge {
+  padding: 2px 8px;
+  border: 1px solid var(--accent-default);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.release-date { margin-left: auto; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+
+.release-body {
+  margin: 0 8px 8px;
+  padding: 4px 12px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  background: color-mix(in srgb, #000 35%, transparent);
+}
+.release-body h4 { margin: 12px 0 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+.release-body p { margin: 8px 0 0; }
+.release-body ul { margin: 6px 0 0; padding-left: 18px; }
+
 /* Keyboard focus ring shared by every settings control. */
 .settings-close:focus-visible, .settings-tab:focus-visible, .theme-card:focus-visible,
 .segmented button:focus-visible, .btn-accent:focus-visible, .term button:focus-visible,
